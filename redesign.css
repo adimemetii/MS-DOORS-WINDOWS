@@ -78,7 +78,7 @@ html.custom-cursor-active * {
     top: -100px;
     left: -100px;
     pointer-events: none;
-    z-index: 10000;
+    z-index: 11000 !important;
     transform: translate(-50%, -50%);
     mix-blend-mode: difference;
     opacity: 1;
