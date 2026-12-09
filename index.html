@@ -22,19 +22,19 @@
   </div>
 
   <header class="site-header" id="siteHeader">
-    <a class="brand-lockup" href="#home" aria-label="MS Doors & Windows — Kryefaqja">
+    <a class="brand-lockup" href="index.html" aria-label="MS Doors & Windows — Kryefaqja">
       <span class="brand-mark"><img src="assets/logonew.png" alt="MS Doors &amp; Windows"></span>
     </a>
     <nav class="primary-nav" aria-label="Navigimi kryesor">
-      <a href="#about" data-nav="about">Rreth nesh</a>
-      <a href="#services" data-nav="services">Shërbimet</a>
-      <a href="#catalog" data-nav="catalog">Koleksionet</a>
-      <a href="#gallery" data-nav="gallery">Projektet</a>
-      <a href="#contact" data-nav="contact">Kontakti</a>
+      <a href="about.html" data-page="about">Rreth nesh</a>
+      <a href="systems.html" data-page="systems">Shërbimet</a>
+      <a href="collections.html" data-page="collections">Koleksionet</a>
+      <a href="projects.html" data-page="projects">Projektet</a>
+      <a href="contact.html" data-page="contact">Kontakti</a>
     </nav>
     <div class="header-actions">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Ndrysho gjuhën">SQ</button>
-      <a class="header-cta magnetic" href="#contact"><span>Kërko ofertë</span></a>
+      <a class="header-cta magnetic" href="contact.html"><span>Kërko ofertë</span></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Hap menunë" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -45,7 +45,7 @@
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <div class="hero-backdrop" aria-hidden="true">
         <img src="assets/imazhe10.jpg" alt="Fasadë moderne me sisteme xhami" fetchpriority="high">
-        <video id="heroVideo" muted autoplay loop playsinline preload="auto" poster="assets/video2-poster.jpg" aria-hidden="true"><source src="assets/video2-opt.mp4" type="video/mp4"></video>
+        <video id="heroVideo" muted autoplay loop playsinline preload="auto" poster="assets/video2-poster.jpg" aria-hidden="true"><source src="assets/video2.mp4" type="video/mp4"></video>
         <div class="hero-wash"></div>
       </div>
       <div class="hero-portal" aria-hidden="true">
@@ -55,7 +55,7 @@
         <div class="portal-line portal-line--right"></div>
       </div>
       <div class="hero-content shell">
-        <div class="hero-meta reveal reveal--up"><span>01</span><span>ARKITEKTURË QË HAP HAPËSIRËN</span></div>
+        <div class="hero-meta reveal reveal--up"><span>ARKITEKTURË QË HAP HAPËSIRËN</span></div>
         <div class="hero-main">
           <p class="eyebrow reveal reveal--up">Sisteme për banim, hospitality &amp; zhvillime</p>
           <h1 id="heroTitle" class="hero-title reveal reveal--up">Dritë në çdo<br><em>dimension.</em></h1>
@@ -104,17 +104,17 @@
           <article class="system-card reveal reveal--up" id="windows">
             <div class="system-card__number">01</div>
             <div class="system-card__body"><h3>Dritare</h3><p>Qartësi, izolim dhe kontroll i dritës në çdo ritëm fasade.</p><a href="#catalog" class="small-link">Eksploro sistemet</a></div>
-            <div class="system-card__media"><img loading="lazy" src="assets/foto21.png" alt="Derë Crystal me detaj xhami"></div>
+            <div class="system-card__media"><img loading="lazy" src="assets/ai-window-system.webp" alt="Sistem dritaresh në arkitekturë bashkëkohore"></div>
           </article>
           <article class="system-card reveal reveal--up" id="doors">
             <div class="system-card__number">02</div>
             <div class="system-card__body"><h3>Dyer</h3><p>Hyrje me prezencë, siguri të lartë dhe materiale që plaken bukur.</p><a href="#catalog" class="small-link">Shiko koleksionin</a></div>
-            <div class="system-card__media"><img loading="lazy" src="assets/foto18.png" alt="Derë moderne Elegance"></div>
+            <div class="system-card__media"><img loading="lazy" src="assets/ai-door-system.webp" alt="Hyrje moderne me derë alumini"></div>
           </article>
           <article class="system-card reveal reveal--up" id="sliding">
             <div class="system-card__number">03</div>
             <div class="system-card__body"><h3>Sisteme rrëshqitëse</h3><p>Plane të mëdha xhami që e bëjnë kufirin mes brenda dhe jashtë të zhduket.</p><a href="#catalog" class="small-link">Zbulo mundësitë</a></div>
-            <div class="system-card__media"><img loading="lazy" src="assets/imazhe12.jpg" alt="Hyrje me sisteme xhami"></div>
+            <div class="system-card__media"><img loading="lazy" src="assets/ai-sliding-system.webp" alt="Sistem rrëshqitës panoramik me xham"></div>
           </article>
         </div>
       </div>
@@ -140,7 +140,7 @@
         <div class="section-heading section-heading--dark reveal reveal--up">
           <div class="section-index">05 <span>KOLEKSIONI</span></div>
           <div><p class="eyebrow">Zgjidhja fillon me një ndjesi</p><h2 id="catalogTitle">Gjeni hyrjen<br><em>tuaj.</em></h2></div>
-          <p class="heading-note">Një katalog i kuruar me tetë modele. Rrëshqitni, prekni ose përdorni tastet për të zbuluar tjetrin.</p>
+          <p class="heading-note">Një katalog i kuruar me gjashtë modele. Rrëshqitni, prekni ose përdorni tastet për të zbuluar tjetrin.</p>
         </div>
         <div class="catalog-layout reveal reveal--up">
           <div class="deck-wrap">
@@ -149,7 +149,7 @@
               <article class="product-card" id="productCard" aria-live="polite"></article>
               <div class="deck-hint">Mund ta tërhiqni kartën</div>
             </div>
-            <div class="deck-controls"><button id="prevProduct" type="button" aria-label="Produkti i mëparshëm">Më parë</button><span id="productCount">01 / 08</span><button id="nextProduct" type="button" aria-label="Produkti tjetër">Tjetri</button></div>
+            <div class="deck-controls"><button id="prevProduct" type="button" aria-label="Produkti i mëparshëm">Më parë</button><span id="productCount">01 / 06</span><button id="nextProduct" type="button" aria-label="Produkti tjetër">Tjetri</button></div>
           </div>
           <div class="product-rail" id="productRail" aria-label="Zgjidh një koleksion"></div>
         </div>
@@ -239,15 +239,15 @@
 
   <footer class="site-footer">
     <div class="shell footer-top">
-      <a class="brand-lockup brand-lockup--footer" href="#home" aria-label="MS Doors & Windows — Kryefaqja"><span class="brand-mark"><img src="assets/logonew.png" alt="MS Doors &amp; Windows"></span></a>
+      <a class="brand-lockup brand-lockup--footer" href="index.html" aria-label="MS Doors & Windows — Kryefaqja"><span class="brand-mark"><img src="assets/logonew.png" alt="MS Doors &amp; Windows"></span></a>
       <p>We frame the way you live.</p>
       <a class="footer-instagram" href="https://www.instagram.com/msdoorsandwindows/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
-    <div class="shell footer-bottom"><span>© <span id="currentYear"></span> MS Doors &amp; Windows</span><span>Skifteraj, Kosovë</span><a href="#home">Në krye</a></div>
+    <div class="shell footer-bottom"><span>© <span id="currentYear"></span> MS Doors &amp; Windows</span><span>Skifteraj, Kosovë</span><a href="index.html">Kryefaqja</a></div>
   </footer>
 
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <nav aria-label="Navigimi mobil"><a href="#about">Rreth nesh</a><a href="#services">Shërbimet</a><a href="#windows">Dritaret</a><a href="#doors">Dyer</a><a href="#sliding">Sisteme rrëshqitëse</a><a href="#catalog">Koleksionet</a><a href="#developments">Zhvillimet</a><a href="#gallery">Projektet</a><a href="#partners">Partnerët</a><a href="#contact">Kontakti</a></nav>
+    <nav aria-label="Navigimi mobil"><a href="about.html">Rreth nesh</a><a href="systems.html">Shërbimet</a><a href="systems.html#windows">Dritaret</a><a href="systems.html#doors">Dyer</a><a href="systems.html#sliding">Sisteme rrëshqitëse</a><a href="collections.html">Koleksionet</a><a href="about.html#developments">Zhvillimet</a><a href="projects.html">Projektet</a><a href="index.html#partners">Partnerët</a><a href="contact.html">Kontakti</a></nav>
   </div>
 
   <div class="product-modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -255,12 +255,6 @@
     <div class="modal-panel"><button class="modal-close" type="button" aria-label="Mbyll" data-close-modal>×</button><div id="modalContent"></div></div>
   </div>
 
-  <div class="assistant" id="assistant" aria-live="polite">
-    <button class="assistant-toggle" id="assistantToggle" type="button" aria-label="Hap asistentin">MS <span>+</span></button>
-    <div class="assistant-panel"><div class="assistant-head"><strong>MS Assistant</strong><button id="assistantClose" type="button" aria-label="Mbyll asistentin">×</button></div><p>Pyetni për koleksionet, instalimin ose një ofertë.</p><div class="assistant-prompts"><button type="button" data-prompt="Koleksionet">Koleksionet</button><button type="button" data-prompt="Instalimi">Instalimi</button><button type="button" data-prompt="Kontakt">Kontakt</button></div><div class="assistant-response" id="assistantResponse">Si mund t'ju ndihmojmë?</div><form class="assistant-form" id="assistantForm"><input id="assistantInput" type="text" autocomplete="off" placeholder="Shkruani pyetjen tuaj..."><button type="submit" aria-label="Dërgo pyetjen">↗</button></form><button class="assistant-clear" id="assistantClear" type="button">Pastro bisedën</button></div>
-  </div>
-  <a class="whatsapp" href="https://wa.me/37744877682?text=P%C3%ABrshtatje%20p%C3%ABr%20MS%20Doors%20%26%20Windows%2C%20jam%20i%20interesuar%20p%C3%ABr%20produktet%20tuaja!" target="_blank" rel="noopener noreferrer" aria-label="Na kontaktoni në WhatsApp">WA</a>
-  <button class="scroll-top" id="scrollTop" type="button" aria-label="Kthehu në krye">↑</button>
 
   <script src="app.js" defer></script>
 </body>
