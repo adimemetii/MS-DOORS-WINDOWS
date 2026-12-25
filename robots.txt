@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://msdoorsandwindows.netlify.app/sitemap.xml

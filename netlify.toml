@@ -1,0 +1,14 @@
+# Netlify configuration for MS Doors & Windows
+# Static site (index.html at repo root) + serverless functions.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Configure groq_api_key in the hosting provider's environment variables.
+# GROQ_API_KEY and the legacy ms_groq_api_key are also accepted as fallbacks.
+# The key is read only by netlify/functions/chat.js and is never exposed to
+# the frontend. Vercel uses the compatible /api/chat adapter.

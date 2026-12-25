@@ -1,0 +1,128 @@
+{
+  "categories": {
+    "windows": {
+      "label": "Dritare",
+      "icon": "window",
+      "title": "Sisteme dritaresh",
+      "intro": "Zgjidhni sistemin e dritares sipas projektit, prioritetit dhe nivelit të kërkuar të performancës.",
+      "products": [
+        {
+          "id": "window-88",
+          "name": "88 mm PVC-U Window System",
+          "description": "Sistem flagship 88 mm, i gatshëm për shtëpi pasive.",
+          "facts": ["PVC-U 88 mm", "Flagship", "I gatshëm për shtëpi pasive"],
+          "image": "assets/catalog-window-88.webp"
+        },
+        {
+          "id": "window-76",
+          "name": "76 mm PVC-U Window System",
+          "description": "Sistem i gjithanshëm 76 mm me 5–6 dhoma.",
+          "facts": ["PVC-U 76 mm", "5–6 dhoma", "Zgjidhje e gjithanshme"],
+          "image": "assets/catalog-window-76.webp"
+        },
+        {
+          "id": "window-70",
+          "name": "70 mm PVC-U Window System",
+          "description": "Sistem 70 mm me kosto të kontrolluar dhe i provuar.",
+          "facts": ["PVC-U 70 mm", "Kosto e kontrolluar", "Sistem i provuar"],
+          "image": "assets/catalog-window-70.webp"
+        }
+      ]
+    },
+    "entrance-doors": {
+      "label": "Dyer Hyrëse",
+      "icon": "door",
+      "title": "Sisteme dyersh hyrëse",
+      "intro": "Sistemet tona të dyerve hyrëse PVC-U kombinojnë sigurinë, performancën termike dhe fleksibilitetin në dizajn.",
+      "sharedFeatures": ["Siguri", "Performancë termike", "Fleksibilitet në dizajn"],
+      "products": [
+        {
+          "id": "entrance-door-88",
+          "name": "88 mm PVC-U Entrance Door",
+          "description": "Sistem premium 88 mm, me hapje nga brenda dhe 6 dhoma.",
+          "facts": ["PVC-U 88 mm", "Premium", "Hapje nga brenda", "6 dhoma"],
+          "image": "assets/catalog-door-88.webp"
+        },
+        {
+          "id": "entrance-door-76",
+          "name": "76 mm PVC-U Entrance Door",
+          "description": "Sistem 76 mm me hapje nga brenda dhe performancë të fortë termike.",
+          "facts": ["PVC-U 76 mm", "Hapje nga brenda", "Performancë e fortë termike"],
+          "image": "assets/catalog-door-76.webp"
+        }
+      ]
+    },
+    "sliding-systems": {
+      "label": "Sisteme Rrëshqitëse",
+      "icon": "layers",
+      "title": "Sisteme rrëshqitëse",
+      "intro": "Zgjidhje rrëshqitëse për hapje që sjellin më shumë dritë, qarkullim dhe fleksibilitet në hapësirë.",
+      "products": [
+        {
+          "id": "premidoor-88",
+          "name": "PremiDoor 88 Lift/Sliding Door",
+          "description": "Sistem lift/rrëshqitje PremiDoor 88.",
+          "facts": ["PremiDoor 88", "Lift/rrëshqitje", "TODO: konfirmo specifikat me furnizuesin"],
+          "image": "assets/catalog-sliding-lift.webp"
+        },
+        {
+          "id": "premidoor-76",
+          "name": "PremiDoor 76 Lift/Sliding Door",
+          "description": "Sistem lift/rrëshqitje PremiDoor 76, me lartësi deri në 2.60 m.",
+          "facts": ["PremiDoor 76", "Lift/rrëshqitje", "Lartësi deri në 2.60 m"],
+          "image": "assets/catalog-sliding-panel.webp"
+        },
+        {
+          "id": "premislide-76",
+          "name": "PremiSlide 76 Sliding System",
+          "description": "Sistem rrëshqitës PremiSlide 76.",
+          "facts": ["PremiSlide 76", "Sistem rrëshqitës", "TODO: konfirmo specifikat me furnizuesin"],
+          "image": "assets/catalog-sliding-premislide.webp"
+        },
+        {
+          "id": "premiline",
+          "name": "PremiLine Sliding Door/Window",
+          "description": "Dyer ose dritare rrëshqitëse në dizajne me 2, 3 ose 4 pjesë.",
+          "facts": ["PremiLine", "Dyer/dritare rrëshqitëse", "Dizajne me 2, 3 ose 4 pjesë"],
+          "image": "assets/catalog-sliding-panel.webp"
+        }
+      ]
+    },
+    "roller-shutters": {
+      "label": "Grila Rulo të Jashtme",
+      "icon": "shield",
+      "title": "Grila rulo të jashtme",
+      "intro": "Sisteme ruloje të jashtme për zgjidhje të integruara në projektin e dritares.",
+      "products": [
+        {
+          "id": "rolaplus",
+          "name": "RolaPlus Roller Shutter Box",
+          "description": "Kuti ruloje RolaPlus.",
+          "facts": ["RolaPlus", "Kuti ruloje", "TODO: konfirmo specifikat me furnizuesin"],
+          "image": "assets/catalog-roller-box.webp"
+        },
+        {
+          "id": "varinova",
+          "name": "VariNova Add-on Box",
+          "description": "Kuti shtesë VariNova.",
+          "facts": ["VariNova", "Kuti shtesë", "TODO: konfirmo specifikat me furnizuesin"],
+          "image": "assets/catalog-roller-varinova.webp"
+        },
+        {
+          "id": "grado",
+          "name": "Grado – Boarded Shutter System",
+          "description": "Sistem grileje me dërrasa Grado.",
+          "facts": ["Grado", "Sistem boarded shutter", "TODO: konfirmo specifikat me furnizuesin"],
+          "image": "assets/catalog-roller-boarded.webp"
+        },
+        {
+          "id": "naxos",
+          "name": "Naxos – French Shutter System",
+          "description": "Sistem grileje franceze Naxos.",
+          "facts": ["Naxos", "Sistem grileje franceze", "TODO: konfirmo specifikat me furnizuesin"],
+          "image": "assets/catalog-roller-french.webp"
+        }
+      ]
+    }
+  }
+}
