@@ -25,6 +25,11 @@ const CHAT_STORAGE_KEY = 'ms-doors-chat-history-v2';
 const CHAT_MAX_INPUT = 1200;
 const HOLIDAY_EDITION = true;
 
+const siteLanguage = () => window.siteI18n?.getLanguage?.() || document.documentElement.lang || 'sq';
+const siteText = (value, fallback = value) => window.siteI18n?.translateText?.(value) || fallback;
+const chatText = (key, fallback) => window.siteI18n?.translate?.(key, fallback) || fallback;
+const chatTextFor = (language, key, fallback) => window.siteI18n?.translateFor?.(key, language, fallback) || fallback;
+
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
 const icon = (name, className = 'icon') => `<svg class="${className}" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
 
@@ -147,9 +152,9 @@ function initReveal() {
 function renderStats() {
   const grid = $('#statsGrid');
   if (!grid) return;
-  grid.innerHTML = SITE_STATS.slice(0, 6).map((stat) => `<article class="stat-card"><span class="icon-wrap">${icon(stat.icon)}</span><span class="stat-value" ${typeof stat.value === 'number' ? `data-counter="${stat.value}"` : ''}>${typeof stat.value === 'number' ? '0' : escapeHtml(stat.value)}</span><h3>${escapeHtml(stat.label)}</h3><p>${escapeHtml(stat.description)}</p></article>`).join('');
+  grid.innerHTML = SITE_STATS.slice(0, 6).map((stat) => `<article class="stat-card"><span class="icon-wrap">${icon(stat.icon)}</span><span class="stat-value" ${typeof stat.value === 'number' ? `data-counter="${stat.value}"` : ''}>${typeof stat.value === 'number' ? '0' : escapeHtml(stat.value)}</span><h3>${escapeHtml(siteText(stat.label))}</h3><p>${escapeHtml(siteText(stat.description))}</p></article>`).join('');
   const placeholder = SITE_STATS[6];
-  if (placeholder) grid.insertAdjacentHTML('beforeend', `<article class="stat-card"><span class="icon-wrap">${icon(placeholder.icon)}</span><span class="stat-value">${escapeHtml(placeholder.value)}</span><h3>${escapeHtml(placeholder.label)}</h3><p>${escapeHtml(placeholder.description.replace('owner to confirm', 'konfirmo me pronarin'))}</p></article>`);
+  if (placeholder) grid.insertAdjacentHTML('beforeend', `<article class="stat-card"><span class="icon-wrap">${icon(placeholder.icon)}</span><span class="stat-value">${escapeHtml(placeholder.value)}</span><h3>${escapeHtml(siteText(placeholder.label))}</h3><p>${escapeHtml(siteText(placeholder.description.replace('owner to confirm', 'konfirmo me pronarin')))}</p></article>`);
   const counters = $$('[data-counter]', grid);
   if (!counters.length) return;
   const run = (element) => {
@@ -289,7 +294,7 @@ function initContactForm() {
     event.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     status.classList.remove('is-error');
-    status.textContent = 'Kërkesa po dërgohet…';
+    status.textContent = siteText('Kërkesa po dërgohet…');
     const button = $('button[type="submit"]', form);
     if (button) button.disabled = true;
     try {
@@ -304,10 +309,10 @@ function initContactForm() {
       const payload = await response.json().catch(() => null);
       if (!response.ok) throw new Error(payload?.errors?.[0]?.message || 'submission failed');
       form.reset();
-      status.textContent = 'Faleminderit! Kërkesa u dërgua. Ekipi ynë do t’ju kontaktojë së shpejti.';
+      status.textContent = siteText('Faleminderit! Kërkesa u dërgua. Ekipi ynë do t’ju kontaktojë së shpejti.');
     } catch (error) {
       status.classList.add('is-error');
-      status.textContent = 'Nuk mundëm ta dërgojmë formularin. Ju lutemi na shkruani në WhatsApp ose telefononi +377 44 877 682.';
+      status.textContent = siteText('Nuk mundëm ta dërgojmë formularin. Ju lutemi na shkruani në WhatsApp ose telefononi +377 44 877 682.');
     } finally { if (button) button.disabled = false; }
   });
 }
@@ -347,8 +352,8 @@ function assetUrl(path) {
 }
 
 function productCard(product) {
-  const media = product.image ? `<img src="${escapeHtml(assetUrl(product.image))}" alt="Pamje e ${escapeHtml(product.name)}" width="640" height="420" loading="lazy" decoding="async"><span class="catalog-photo-note">Foto ilustruese</span>` : `<div class="catalog-placeholder">${icon('ruler')}<span>Imazhi i katalogut nuk është shtuar ende.</span></div>`;
-  return `<article class="product-card"><div class="product-card__media">${media}<span class="product-card__badge">${icon('arrow')}</span></div><div class="product-card__body"><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description)}</p><a class="product-link" href="product.html?id=${encodeURIComponent(product.id)}">Mëso më shumë ${icon('arrow')}</a></div></article>`;
+  const media = product.image ? `<img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(siteText('Pamje e ' + product.name, 'Pamje e ' + product.name))}" width="640" height="420" loading="lazy" decoding="async"><span class="catalog-photo-note">${escapeHtml(siteText('Foto ilustruese'))}</span>` : `<div class="catalog-placeholder">${icon('ruler')}<span>${escapeHtml(siteText('Imazhi i katalogut nuk është shtuar ende.'))}</span></div>`;
+  return `<article class="product-card"><div class="product-card__media">${media}<span class="product-card__badge">${icon('arrow')}</span></div><div class="product-card__body"><h3>${escapeHtml(siteText(product.name))}</h3><p>${escapeHtml(siteText(product.description))}</p><a class="product-link" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(siteText('Mëso më shumë'))} ${icon('arrow')}</a></div></article>`;
 }
 
 function renderCatalog(categoryId = 'windows', animate = false) {
@@ -360,13 +365,13 @@ function renderCatalog(categoryId = 'windows', animate = false) {
   const update = () => {
     $$('.category-tab').forEach((tab) => { const active = tab.dataset.category === resolvedId; tab.classList.toggle('is-active', active); tab.setAttribute('aria-selected', String(active)); });
     updateCategoryIndicator();
-    header.innerHTML = `<span class="icon-wrap">${icon(categoryIcon(category.icon))}</span><div><h2>${escapeHtml(category.title)}</h2><p>${escapeHtml(category.intro)}</p></div>`;
+    header.innerHTML = `<span class="icon-wrap">${icon(categoryIcon(category.icon))}</span><div><h2>${escapeHtml(siteText(category.title))}</h2><p>${escapeHtml(siteText(category.intro))}</p></div>`;
     grid.innerHTML = (category.products || []).map(productCard).join('');
     grid.classList.add('is-visible');
     grid.classList.remove('is-switching');
     const features = $('#sharedFeatures');
     if (features) {
-      if (category.sharedFeatures?.length) { features.hidden = false; features.innerHTML = `<h3>Veçoritë e përbashkëta</h3><ul class="feature-list">${category.sharedFeatures.map((feature) => `<li>${icon('shield')}<span>${escapeHtml(feature)}</span></li>`).join('')}</ul>`; }
+      if (category.sharedFeatures?.length) { features.hidden = false; features.innerHTML = `<h3>${escapeHtml(siteText('Veçoritë e përbashkëta'))}</h3><ul class="feature-list">${category.sharedFeatures.map((feature) => `<li>${icon('shield')}<span>${escapeHtml(siteText(feature))}</span></li>`).join('')}</ul>`; }
       else { features.hidden = true; features.innerHTML = ''; }
     }
   };
@@ -393,8 +398,8 @@ function initCatalog() {
 function findProduct(id) { return allProducts().find((product) => product.id === id) || allProducts()[0]; }
 
 function productImageMarkup(product) {
-  if (product?.image) return `<img src="${escapeHtml(assetUrl(product.image))}" alt="Pamje e ${escapeHtml(product.name)}" width="900" height="700" loading="eager" decoding="async"><span class="catalog-photo-note">Foto ilustruese</span>`;
-  return `<div class="catalog-placeholder">${icon('ruler')}<span>Imazhi i katalogut nuk është shtuar ende.</span></div>`;
+  if (product?.image) return `<img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(siteText('Pamje e ' + product.name, 'Pamje e ' + product.name))}" width="900" height="700" loading="eager" decoding="async"><span class="catalog-photo-note">${escapeHtml(siteText('Foto ilustruese'))}</span>`;
+  return `<div class="catalog-placeholder">${icon('ruler')}<span>${escapeHtml(siteText('Imazhi i katalogut nuk është shtuar ende.'))}</span></div>`;
 }
 
 function renderProductPage() {
@@ -402,11 +407,11 @@ function renderProductPage() {
   if (!root || !catalogData) return;
   const requestedId = new URLSearchParams(window.location.search).get('id');
   const product = findProduct(requestedId);
-  if (!product) { root.innerHTML = '<p>Produkti nuk u gjet. Kthehuni te katalogu.</p>'; return; }
-  const facts = (product.facts || []).map((fact) => `<li>${icon('ruler')}<span>${escapeHtml(fact)}</span></li>`).join('');
+  if (!product) { root.innerHTML = `<p>${escapeHtml(siteText('Produkti nuk u gjet. Kthehuni te katalogu.'))}</p>`; return; }
+  const facts = (product.facts || []).map((fact) => `<li>${icon('ruler')}<span>${escapeHtml(siteText(fact))}</span></li>`).join('');
   const shared = product.category.sharedFeatures || ['TODO: konfirmo veçoritë e përbashkëta me furnizuesin'];
   const message = encodeURIComponent(`Përshëndetje, jam i interesuar për sistemin ${product.name}. Do të doja një ofertë.`);
-  root.innerHTML = `<div class="product-viewer"><div class="product-viewer__canvas${product.image ? '' : ' is-placeholder'}">${productImageMarkup(product)}<button class="hotspot" style="left:31%;top:34%" type="button" aria-label="Informacion për dhomat e profilit" data-tooltip="Dhoma profili — TODO: konfirmo funksionin dhe numrin me furnizuesin.">+</button><button class="hotspot" style="left:63%;top:29%" type="button" aria-label="Informacion për xhamin" data-tooltip="Xhamimi — TODO: konfirmo përbërjen me furnizuesin.">+</button><button class="hotspot" style="left:70%;top:58%" type="button" aria-label="Informacion për guarnicionet" data-tooltip="Guarnicionet — TODO: konfirmo materialin me furnizuesin.">+</button><button class="hotspot" style="left:37%;top:67%" type="button" aria-label="Informacion për përforcimin" data-tooltip="Përforcimi — TODO: konfirmo zgjidhjen me furnizuesin.">+</button><button class="hotspot" style="left:51%;top:47%" type="button" aria-label="Informacion për bashkimin" data-tooltip="Këndi / saldimi — TODO: konfirmo detajin me furnizuesin.">+</button></div></div><div class="product-detail__copy"><p class="eyebrow">${escapeHtml(product.category.label)}</p><h1>${escapeHtml(product.name)}</h1><p>${escapeHtml(product.description)}</p><ul class="key-facts">${facts}</ul><div class="product-actions"><a class="button" href="https://wa.me/37744877682?text=${message}" target="_blank" rel="noopener noreferrer">Kërko ofertë në WhatsApp ${icon('arrow')}</a><a class="button button--outline" href="index.html?product=${encodeURIComponent(product.name)}#contact">Hap formularin</a></div><div class="detail-block"><h2>Veçoritë e përbashkëta</h2><ul class="feature-list">${shared.map((feature) => `<li>${icon('shield')}<span>${escapeHtml(feature)}</span></li>`).join('')}</ul></div><div class="detail-block"><h2>Shënim teknik</h2><p>Ky përshkrim përfshin vetëm informacionin e disponueshëm në katalog. TODO: konfirmo skemën e prerjes, specifikat dhe çdo të dhënë teknike me furnizuesin para publikimit.</p></div></div>`;
+  root.innerHTML = `<div class="product-viewer"><div class="product-viewer__canvas${product.image ? '' : ' is-placeholder'}">${productImageMarkup(product)}<button class="hotspot" style="left:31%;top:34%" type="button" aria-label="Informacion për dhomat e profilit" data-tooltip="Dhoma profili — TODO: konfirmo funksionin dhe numrin me furnizuesin.">+</button><button class="hotspot" style="left:63%;top:29%" type="button" aria-label="Informacion për xhamin" data-tooltip="Xhamimi — TODO: konfirmo përbërjen me furnizuesin.">+</button><button class="hotspot" style="left:70%;top:58%" type="button" aria-label="Informacion për guarnicionet" data-tooltip="Guarnicionet — TODO: konfirmo materialin me furnizuesin.">+</button><button class="hotspot" style="left:37%;top:67%" type="button" aria-label="Informacion për përforcimin" data-tooltip="Përforcimi — TODO: konfirmo zgjidhjen me furnizuesin.">+</button><button class="hotspot" style="left:51%;top:47%" type="button" aria-label="Informacion për bashkimin" data-tooltip="Këndi / saldimi — TODO: konfirmo detajin me furnizuesin.">+</button></div></div><div class="product-detail__copy"><p class="eyebrow">${escapeHtml(siteText(product.category.label))}</p><h1>${escapeHtml(siteText(product.name))}</h1><p>${escapeHtml(siteText(product.description))}</p><ul class="key-facts">${facts}</ul><div class="product-actions"><a class="button" href="https://wa.me/37744877682?text=${message}" target="_blank" rel="noopener noreferrer">${escapeHtml(siteText('Kërko ofertë në WhatsApp'))} ${icon('arrow')}</a><a class="button button--outline" href="index.html?product=${encodeURIComponent(product.name)}#contact">${escapeHtml(siteText('Hap formularin'))}</a></div><div class="detail-block"><h2>${escapeHtml(siteText('Veçoritë e përbashkëta'))}</h2><ul class="feature-list">${shared.map((feature) => `<li>${icon('shield')}<span>${escapeHtml(siteText(feature))}</span></li>`).join('')}</ul></div><div class="detail-block"><h2>${escapeHtml(siteText('Shënim teknik'))}</h2><p>${escapeHtml(siteText('Ky përshkrim përfshin vetëm informacionin e disponueshëm në katalog.'))} TODO: konfirmo skemën e prerjes, specifikat dhe çdo të dhënë teknike me furnizuesin para publikimit.</p></div></div>`;
   document.title = `${product.name} | MS Doors & Windows`;
   const canvas = $('.product-viewer__canvas', root);
   const image = $('img', canvas);
@@ -446,8 +451,8 @@ function initAdvisor() {
     if (/drit|ndriç/.test(values.need)) add(['premidoor-88', 'premidoor-76', 'premiline'], 3);
     if (/rrëshq|slid|hapës/.test(values.need)) add(['premislide-76', 'premiline', 'premidoor-76'], 3);
     const ranked = allProducts().sort((a, b) => scores.get(b.id) - scores.get(a.id)).slice(0, 3);
-    const explanation = values.priority ? `Përputhet me prioritetin tuaj: ${escapeHtml($('#advisorPriority option:checked')?.textContent || '')}.` : 'Një pikënisje e arsyeshme nga katalogu.';
-    result.innerHTML = ranked.map((product) => `<div class="advisor-result-card"><strong>${escapeHtml(product.name)}</strong><span>${explanation} <a href="product.html?id=${encodeURIComponent(product.id)}">Mëso më shumë ↗</a></span></div>`).join('');
+    const explanation = values.priority ? `${escapeHtml(siteText('Përputhet me prioritetin tuaj:'))} ${escapeHtml($('#advisorPriority option:checked')?.textContent || '')}.` : siteText('Një pikënisje e arsyeshme nga katalogu.');
+    result.innerHTML = ranked.map((product) => `<div class="advisor-result-card"><strong>${escapeHtml(siteText(product.name))}</strong><span>${explanation} <a href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(siteText('Mëso më shumë'))} ↗</a></span></div>`).join('');
   });
 }
 
@@ -484,11 +489,15 @@ function loadChatKnowledge() {
 }
 
 function chatHasPartnerIntent(text) {
-  return /\b(partner(?:s|[eë]t?)?|furnizues\w*|supplier\w*|profine|w[üu]rth|wurth|kbe)\b/i.test(String(text || ""));
+  return /\b(partner(?:s|[eë]t?)?|partenaire\w*|furnizues\w*|supplier\w*|profine|w[üu]rth|wurth|kbe)\b/i.test(String(text || ""));
 }
 
 function chatLanguage(text) {
-  return /\b(what|which|who|where|how|services|partners|contact|catalog|catalogue|projects|windows|doors|price|real person|homework|code|politics|recipe|shoe size)\b/i.test(String(text || "")) ? "en" : "sq";
+  const value = String(text || "");
+  if (/\b(what|which|who|where|how|services|partners|contact|catalog|catalogue|projects|windows|doors|price|real person|homework|code|politics|recipe|shoe size)\b/i.test(value)) return "en";
+  if (/\b(bonjour|quels?|quelles?|qui|où|comment|services|partenaires|contact|catalogue|projets|fenêtres|portes|prix|personne réelle|devoirs|politique)\b/i.test(value)) return "fr";
+  if (/\b(hallo|was|welche|wer|wo|wie|leistungen|partner|kontakt|katalog|projekte|fenster|türen|preis|echte person|hausaufgaben|politik)\b/i.test(value)) return "de";
+  return siteLanguage();
 }
 
 function chatKnowledgeHref(section, fallback) {
@@ -498,7 +507,8 @@ function chatKnowledgeHref(section, fallback) {
 function chatLocalReply(text) {
   const lower = normalizeChatText(text);
   const link = (label, href) => "[" + label + "](" + href + ")";
-  const english = chatLanguage(text) === "en";
+  const language = chatLanguage(text);
+  const english = language === "en";
   const pick = (items) => items[Math.abs([...String(text)].reduce((sum, character) => sum + character.charCodeAt(0), 0)) % items.length];
   const services = (chatKnowledge?.services || []).map((item) => item.name).filter(Boolean);
   const collections = (chatKnowledge?.collections || []).map((item) => item.name).filter(Boolean);
@@ -509,11 +519,13 @@ function chatLocalReply(text) {
   const collectionText = collections.join(", ") || "koleksionet e listuara në faqe";
   const categoryText = categories.join(", ") || "kategoritë e katalogut";
   if (/^(pershendetje|tung|miredita|mirmengjes|mirembrema|hello|hi|hey)\b/.test(lower)) {
+    if (language !== 'sq' && language !== 'en') return chatTextFor(language, 'chat.greeting', 'Përshëndetje!');
     return english ? "Hi! I’m MS Guide — a virtual assistant with short answers and a little sparkle. See the " + link("catalog", chatKnowledgeHref("catalog", "catalog.html")) + " or ask me about a project." : "Përshëndetje! Unë jam MS Guide — asistent virtual, me përgjigje të shkurtra dhe pak shkëlqim. Shiko " + link("katalogun", chatKnowledgeHref("catalog", "catalog.html")) + " ose më pyet për një projekt.";
   }
-  if (/real person|person i vertete|njeri i vertete|je njeri|a je real/.test(lower)) return english ? "No — I’m a virtual assistant. The real people are the MS team; I’m the one who never needs coffee." : "Jo — jam një asistent virtual. Njeriu i vërtetë është ekipi i MS, unë jam ai që s’ka nevojë për kafe.";
-  if (/homework|detyr|code|kod|python|javascript|politic|politike|lajm|recipe|recet/.test(lower)) return english ? "Haha, that wandered outside the door frame. I’m here for MS Doors & Windows — ask me about products, projects or contact details." : "Haha, kjo doli pak jashtë kornizës së derës. Unë di për MS Doors & Windows — më pyet për produkte, projekte ose kontaktin.";
-  if (/shoe size|numri i kepuces|kepuce|salary|page|mosha ime|secret|sekret/.test(lower)) return english ? pick(["Ahaha, that one isn’t on the website, so I won’t make it up. I can tell you about what MS does, though!", "Nice question — but the site keeps that mystery locked. Ask me about doors, windows or systems instead."]) : pick(["Ahaha, atë nuk e kam në faqen time të dijes. Por mund të të tregoj me kënaqësi për dyert, dritaret dhe sistemet e MS.", "Kjo është një sekret që faqja nuk ma ka dhënë. Për produktet e MS, jam krejt në dispozicion."]);
+  if (/real person|person i vertete|njeri i vertete|je njeri|a je real|personne réelle|echte person/.test(lower)) return chatTextFor(language, 'chat.realPerson', 'Jam asistent virtual.');
+  if (/homework|detyr|code|kod|python|javascript|politic|politike|lajm|recipe|recet|devoirs|hausaufgaben|politique|politik/.test(lower)) return chatTextFor(language, 'chat.offTopic', 'Kjo pyetje doli jashtë kornizës së derës.');
+  if (/shoe size|numri i kepuces|kepuce|salary|page|mosha ime|secret|sekret/.test(lower)) return chatTextFor(language, 'chat.unknown', 'Këtë detaj nuk e kam në faqe.');
+  if (language !== 'sq' && !english) return null;
   if (english && (lower.includes("service") || lower.includes("offer"))) return "The website lists: " + serviceText + ". " + link("See the services", chatKnowledgeHref("services", "index.html#services")) + ".";
   if (english && (lower.includes("contact") || lower.includes("phone") || lower.includes("email") || lower.includes("whatsapp"))) return "You can reach MS at " + [contact.phone, contact.email].filter(Boolean).join(", ") + " or through the " + link("contact page", chatKnowledgeHref("contact", "index.html#contact")) + ".";
   if (english && lower.includes("collection")) return "The collections listed on the site are " + collectionText + ". " + link("See the collections", chatKnowledgeHref("collections", "index.html#collections")) + ".";
@@ -532,8 +544,10 @@ function chatLocalReply(text) {
 }
 
 function chatUnknownReply(text) {
-  const english = chatLanguage(text) === "en";
+  const language = chatLanguage(text);
+  const english = language === "en";
   const pick = (items) => items[Math.abs([...String(text)].reduce((sum, character) => sum + character.charCodeAt(0), 0)) % items.length];
+  if (language !== 'sq' && !english) return chatTextFor(language, 'chat.unknown', 'Këtë detaj nuk e kam në faqe.');
   return english
     ? pick(["Ahaha, that detail isn’t on the website, so I won’t invent it. I can tell you about what MS does, though!", "That one is outside my little website map. Ask me about doors, windows, systems, projects or contact details."])
     : pick(["Ahaha, atë detaj nuk e ka faqja, ndaj nuk do ta shpik. Por mund të të tregoj për atë që bën MS!", "Kjo pyetje doli pak jashtë hartës sime të faqes. Më pyet për dyer, dritare, sisteme, projekte ose kontaktin."]);
@@ -580,7 +594,7 @@ function scrollChat(container) {
 
 function renderPartnerReveal(container, language = "sq") {
   const partners = chatKnowledge?.partners || [];
-  const bubble = createChatMessage(container, "assistant", language === "en" ? "Here are the partners shown on our website — names, logos and no magic tricks." : "Këta janë partnerët që shfaqen në faqen tonë — logo, emër dhe pa truke magjie.");
+  const bubble = createChatMessage(container, "assistant", chatTextFor(language, 'chat.partnersIntro', language === "en" ? "Here are the partners shown on our website — names, logos and no magic tricks." : "Këta janë partnerët që shfaqen në faqen tonë — logo, emër dhe pa truke magjie."));
   const reveal = document.createElement("div");
   reveal.className = "site-chat__partners";
   partners.forEach((partner, index) => {
@@ -591,7 +605,7 @@ function renderPartnerReveal(container, language = "sq") {
     reveal.appendChild(card);
   });
   bubble.appendChild(reveal);
-  return language === "en" ? "The public website shows Profine, Würth and KBE as partners." : "Partnerët e shfaqur në faqen publike janë Profine, Würth dhe KBE.";
+  return chatTextFor(language, 'chat.partnersReply', language === "en" ? "The public website shows Profine, Würth and KBE as partners." : "Partnerët e shfaqur në faqen publike janë Profine, Würth dhe KBE.");
 }
 
 function createChatShell() {
@@ -599,20 +613,57 @@ function createChatShell() {
   const shell = document.createElement("div");
   shell.className = "site-chat";
   shell.id = "siteChat";
+  const prompts = {
+    services: chatText('chat.suggestServices', 'Çfarë shërbimesh ofroni?'),
+    partners: chatText('chat.suggestPartners', 'Cilët janë partnerët?'),
+    contact: chatText('chat.suggestContact', 'Si mund t’ju kontaktoj?')
+  };
   shell.innerHTML = [
-    "<button class=\"site-chat__toggle\" id=\"siteChatToggle\" type=\"button\" aria-label=\"Hap MS Guide\" aria-expanded=\"false\" aria-controls=\"siteChatPanel\">",
-    "<span class=\"site-chat__flake\" aria-hidden=\"true\">✦</span><span class=\"site-chat__toggle-icon\" aria-hidden=\"true\">◌</span><span class=\"site-chat__toggle-text\">MS Guide</span>",
+    "<button class=\"site-chat__toggle\" id=\"siteChatToggle\" type=\"button\" aria-label=\"" + escapeHtml(chatText('chat.open', 'Hap MS Guide')) + "\" aria-expanded=\"false\" aria-controls=\"siteChatPanel\">",
+    "<span class=\"site-chat__flake\" aria-hidden=\"true\">✦</span><span class=\"site-chat__toggle-icon\" aria-hidden=\"true\">✧</span><span class=\"site-chat__toggle-text\">MS Guide</span>",
     "</button>",
     "<section class=\"site-chat__panel\" id=\"siteChatPanel\" aria-label=\"MS Guide\" aria-hidden=\"true\" hidden>",
-    "<header class=\"site-chat__header\"><div><span class=\"site-chat__kicker\">MS / GUIDE</span><strong>Pyet ekipin virtual</strong></div><button class=\"site-chat__close\" id=\"siteChatClose\" type=\"button\" aria-label=\"Mbyll bisedën\">×</button></header>",
+    "<header class=\"site-chat__header\"><div><span class=\"site-chat__kicker\">MS / GUIDE</span><strong>" + escapeHtml(chatText('chat.title', 'Pyet ekipin virtual')) + "</strong></div><div class=\"site-chat__header-actions\"><button class=\"site-chat__expand\" id=\"siteChatExpand\" type=\"button\" aria-label=\"" + escapeHtml(chatText('chat.expand', 'Zgjero bisedën')) + "\" aria-pressed=\"false\">⤢</button><button class=\"site-chat__close\" id=\"siteChatClose\" type=\"button\" aria-label=\"" + escapeHtml(chatText('chat.close', 'Mbyll bisedën')) + "\">×</button></div></header>",
     "<div class=\"site-chat__messages\" id=\"siteChatMessages\" role=\"log\" aria-live=\"polite\" aria-relevant=\"additions text\"></div>",
-    "<div class=\"site-chat__suggestions\" aria-label=\"Pyetje të shpejta\"><button type=\"button\" data-chat-prompt=\"Çfarë shërbimesh ofroni?\">Shërbimet</button><button type=\"button\" data-chat-prompt=\"Cilët janë partnerët?\">Partnerët</button><button type=\"button\" data-chat-prompt=\"Si mund t’ju kontaktoj?\">Kontakti</button></div>",
-    "<form class=\"site-chat__form\" id=\"siteChatForm\"><label class=\"sr-only\" for=\"siteChatInput\">Shkruani pyetjen</label><input id=\"siteChatInput\" maxlength=\"" + CHAT_MAX_INPUT + "\" type=\"text\" placeholder=\"Shkruani një pyetje...\" autocomplete=\"off\"><button type=\"submit\" aria-label=\"Dërgo pyetjen\">↗</button></form>",
-    "<p class=\"site-chat__note\">Përgjigje për faqen dhe kompaninë, me pak shkëlqim.</p>",
+    "<div class=\"site-chat__suggestions\" aria-label=\"" + escapeHtml(chatText('chat.quickQuestions', 'Pyetje të shpejta')) + "\"><button type=\"button\" data-chat-prompt=\"" + escapeHtml(prompts.services) + "\">" + escapeHtml(chatText('chat.services', 'Shërbimet')) + "</button><button type=\"button\" data-chat-prompt=\"" + escapeHtml(prompts.partners) + "\">" + escapeHtml(chatText('chat.partners', 'Partnerët')) + "</button><button type=\"button\" data-chat-prompt=\"" + escapeHtml(prompts.contact) + "\">" + escapeHtml(chatText('chat.contact', 'Kontakti')) + "</button></div>",
+    "<form class=\"site-chat__form\" id=\"siteChatForm\"><label class=\"sr-only\" for=\"siteChatInput\">Shkruani pyetjen</label><input id=\"siteChatInput\" maxlength=\"" + CHAT_MAX_INPUT + "\" type=\"text\" placeholder=\"" + escapeHtml(chatText('chat.placeholder', 'Shkruani një pyetje...')) + "\" autocomplete=\"off\"><button type=\"submit\" aria-label=\"" + escapeHtml(chatText('chat.send', 'Dërgo pyetjen')) + "\">↗</button></form>",
+    "<p class=\"site-chat__note\">" + escapeHtml(chatText('chat.note', 'Përgjigje për faqen dhe kompaninë, me pak shkëlqim.')) + "</p>",
     "</section>"
   ].join("");
   document.body.appendChild(shell);
   return shell;
+}
+
+function updateChatLanguage(shell = $("#siteChat")) {
+  if (!shell) return;
+  const toggle = $("#siteChatToggle", shell);
+  const header = $(".site-chat__header strong", shell);
+  const close = $("#siteChatClose", shell);
+  const expand = $("#siteChatExpand", shell);
+  const suggestions = $(".site-chat__suggestions", shell);
+  const input = $("#siteChatInput", shell);
+  const send = $("button[type=\"submit\"]", shell);
+  const note = $(".site-chat__note", shell);
+  const expanded = shell.classList.contains("is-expanded");
+  if (toggle) toggle.setAttribute("aria-label", chatText('chat.open', 'Hap MS Guide'));
+  if (header) header.textContent = chatText('chat.title', 'Pyet ekipin virtual');
+  if (close) close.setAttribute("aria-label", chatText('chat.close', 'Mbyll bisedën'));
+  if (expand) {
+    expand.setAttribute("aria-label", chatText(expanded ? 'chat.collapse' : 'chat.expand', expanded ? 'Zvogëlo bisedën' : 'Zgjero bisedën'));
+    expand.setAttribute("aria-pressed", String(expanded));
+  }
+  if (suggestions) {
+    suggestions.setAttribute("aria-label", chatText('chat.quickQuestions', 'Pyetje të shpejta'));
+    const labels = [
+      [chatText('chat.suggestServices', 'Çfarë shërbimesh ofroni?'), chatText('chat.services', 'Shërbimet')],
+      [chatText('chat.suggestPartners', 'Cilët janë partnerët?'), chatText('chat.partners', 'Partnerët')],
+      [chatText('chat.suggestContact', 'Si mund t’ju kontaktoj?'), chatText('chat.contact', 'Kontakti')]
+    ];
+    $$('[data-chat-prompt]', suggestions).forEach((button, index) => { button.dataset.chatPrompt = labels[index][0]; button.textContent = labels[index][1]; });
+  }
+  if (input) input.placeholder = chatText('chat.placeholder', 'Shkruani një pyetje...');
+  if (send) send.setAttribute('aria-label', chatText('chat.send', 'Dërgo pyetjen'));
+  if (note) note.textContent = chatText('chat.note', 'Përgjigje për faqen dhe kompaninë, me pak shkëlqim.');
 }
 
 async function streamChatReply(messages, onText) {
@@ -663,9 +714,10 @@ async function streamChatReply(messages, onText) {
 
 async function askChat(text, ui) {
   const trimmed = String(text || "").trim();
+  const visitorLanguage = chatLanguage(trimmed);
   if (!trimmed || ui.busy) return;
   if (trimmed.length > CHAT_MAX_INPUT) {
-    createChatMessage(ui.messages, "assistant", "Kjo pyetje është pak e gjatë për një bisedë të shpejtë. Mbaje nën " + CHAT_MAX_INPUT + " karaktere dhe provojmë sërish.");
+    createChatMessage(ui.messages, "assistant", chatTextFor(visitorLanguage, 'chat.tooLong', 'Kjo pyetje është pak e gjatë. Mbaje nën ' + CHAT_MAX_INPUT + ' karaktere dhe provojmë sërish.').replace('1200', String(CHAT_MAX_INPUT)));
     scrollChat(ui.messages);
     return;
   }
@@ -713,12 +765,12 @@ async function askChat(text, ui) {
     typing.remove();
     const link = (label, href) => "[" + label + "](" + href + ")";
     const fallback = error.message === "rate_limited"
-      ? "Më ngadalë pak — dera e serverit ka marrë shumë trokitje. Provo sërish pas pak."
+      ? chatTextFor(visitorLanguage, 'chat.rateLimited', 'Më ngadalë pak — dera e serverit ka marrë shumë trokitje. Provo sërish pas pak.')
       : error.message === "not_configured"
-        ? "Asistenti online po rregullon kravatën e serverit. Për tani, mund të të ndihmoj me " + link("katalogun", "catalog.html") + " ose " + link("kontaktin", "index.html#contact") + "."
+        ? chatTextFor(visitorLanguage, 'chat.notConfigured', 'Asistenti online po rregullon kravatën e serverit.') + " " + link(siteText('Katalogu'), "catalog.html") + " / " + link(siteText('Kontakti'), "index.html#contact") + "."
         : !/(door|dritare|window|system|sistem|project|projekt|catalog|katalog|contact|kontakt|partner|koleksion|collection|price|cmim|quote|ofert|address|adrese|location|lokacion)/i.test(trimmed)
           ? chatUnknownReply(trimmed)
-        : "Ups, kjo përgjigje u ngec te pragu. Provo sërish ose na shkruaj direkt te " + link("kontakti", "index.html#contact") + ".";
+        : chatTextFor(visitorLanguage, 'chat.error', 'Ups, kjo përgjigje u ngec te pragu. Provo sërish ose na shkruaj direkt te kontakti.') + " " + link(siteText('Kontakti'), "index.html#contact") + ".";
     createChatMessage(ui.messages, "assistant", fallback);
     chatHistory.push({ role: "assistant", content: fallback.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") });
     saveChatHistory();
@@ -757,13 +809,14 @@ function initChat() {
   const toggle = $("#siteChatToggle", shell);
   const panel = $("#siteChatPanel", shell);
   const close = $("#siteChatClose", shell);
+  const expand = $("#siteChatExpand", shell);
   const messages = $("#siteChatMessages", shell);
   const form = $("#siteChatForm", shell);
   const input = $("#siteChatInput", shell);
   const send = $("button[type=\"submit\"]", form);
   chatHistory = loadChatHistory();
   if (chatHistory.length) chatHistory.forEach((item) => createChatMessage(messages, item.role, item.content));
-  else createChatMessage(messages, "assistant", "Përshëndetje! Unë jam MS Guide — asistent virtual për dyer, dritare, projekte dhe pak magji festive.");
+  else createChatMessage(messages, "assistant", chatText('chat.greeting', "Përshëndetje! Unë jam MS Guide — asistent virtual për dyer, dritare, projekte dhe pak magji festive."));
   const ui = { messages, form, input, send, busy: false };
   const setOpen = (open) => {
     shell.classList.toggle("is-open", open);
@@ -774,10 +827,22 @@ function initChat() {
   };
   toggle.addEventListener("click", () => setOpen(!shell.classList.contains("is-open")));
   close.addEventListener("click", () => setOpen(false));
+  expand?.addEventListener("click", () => { shell.classList.toggle("is-expanded"); updateChatLanguage(shell); });
+  updateChatLanguage(shell);
+  window.addEventListener('site-language-change', () => updateChatLanguage(shell));
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && shell.classList.contains("is-open")) { setOpen(false); toggle.focus(); } });
   $$("[data-chat-prompt]", shell).forEach((button) => button.addEventListener("click", () => askChat(button.dataset.chatPrompt, ui)));
   form.addEventListener("submit", (event) => { event.preventDefault(); const value = input.value; input.value = ""; askChat(value, ui); });
 }
+
+window.addEventListener('site-language-change', () => {
+  renderStats();
+  if (catalogData?.categories) {
+    const category = new URLSearchParams(window.location.search).get('category') || 'windows';
+    renderCatalog(category);
+    renderProductPage();
+  }
+});
 
 document.addEventListener('DOMContentLoaded', async () => {
   initYear();
