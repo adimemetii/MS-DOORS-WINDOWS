@@ -1,0 +1,347 @@
+{
+  "generatedFrom": [
+    "index.html",
+    "about.html",
+    "systems.html",
+    "collections.html",
+    "projects.html",
+    "contact.html",
+    "catalog.html",
+    "products.json"
+  ],
+  "company": {
+    "name": "MS Doors & Windows",
+    "description": "Dyer, dritare dhe zgjidhje arkitekturore premium.",
+    "location": "Skifteraj, 61000, Kosovë",
+    "website": "https://msdoorsandwindows.netlify.app/",
+    "instagram": "https://www.instagram.com/msdoorsandwindows/"
+  },
+  "services": [
+    {
+      "name": "Dyer të Personalizuara",
+      "description": "Dizajne unike të krijuara sipas nevojave specifike dhe preferencave të stilit."
+    },
+    {
+      "name": "Sisteme Dritaresh",
+      "description": "Zgjidhje të avancuara për dritare me efikasitet të lartë energjetik."
+    },
+    {
+      "name": "Instalim Profesional",
+      "description": "Instalim i përsosur nga teknikët tanë, me kujdes për çdo detaj të projektit."
+    }
+  ],
+  "collections": [
+    {
+      "name": "Aurora",
+      "description": "Dyer moderne me materiale alumini/metalike dhe dritare anësore."
+    },
+    {
+      "name": "Elegance",
+      "description": "Dyer elegante me panel dhe dekor inox horizontal."
+    },
+    {
+      "name": "Privata",
+      "description": "Dyer me vija që ofrojnë privatësi duke ruajtur dritën natyrale."
+    },
+    {
+      "name": "Polaris",
+      "description": "Dyer me dizajn polar që bashkon elegancën dhe funksionalitetin."
+    },
+    {
+      "name": "Verticalis",
+      "description": "Dyer me vija vertikale që shtojnë lartësi dhe elegancë."
+    },
+    {
+      "name": "Architectura",
+      "description": "Dyer që sjellin një prekje arkitekturore në shtëpinë tuaj."
+    }
+  ],
+  "catalog": {
+    "windows": {
+      "label": "Dritare",
+      "icon": "window",
+      "title": "Sisteme dritaresh",
+      "intro": "Zgjidhni sistemin e dritares sipas projektit, prioritetit dhe nivelit të kërkuar të performancës.",
+      "products": [
+        {
+          "id": "window-88",
+          "name": "88 mm PVC-U Window System",
+          "description": "Sistem flagship 88 mm, i gatshëm për shtëpi pasive.",
+          "facts": [
+            "PVC-U 88 mm",
+            "Flagship",
+            "I gatshëm për shtëpi pasive"
+          ],
+          "image": "assets/catalog-window-88.webp"
+        },
+        {
+          "id": "window-76",
+          "name": "76 mm PVC-U Window System",
+          "description": "Sistem i gjithanshëm 76 mm me 5–6 dhoma.",
+          "facts": [
+            "PVC-U 76 mm",
+            "5–6 dhoma",
+            "Zgjidhje e gjithanshme"
+          ],
+          "image": "assets/catalog-window-76.webp"
+        },
+        {
+          "id": "window-70",
+          "name": "70 mm PVC-U Window System",
+          "description": "Sistem 70 mm me kosto të kontrolluar dhe i provuar.",
+          "facts": [
+            "PVC-U 70 mm",
+            "Kosto e kontrolluar",
+            "Sistem i provuar"
+          ],
+          "image": "assets/catalog-window-70.webp"
+        }
+      ]
+    },
+    "entrance-doors": {
+      "label": "Dyer Hyrëse",
+      "icon": "door",
+      "title": "Sisteme dyersh hyrëse",
+      "intro": "Sistemet tona të dyerve hyrëse PVC-U kombinojnë sigurinë, performancën termike dhe fleksibilitetin në dizajn.",
+      "sharedFeatures": [
+        "Siguri",
+        "Performancë termike",
+        "Fleksibilitet në dizajn"
+      ],
+      "products": [
+        {
+          "id": "entrance-door-88",
+          "name": "88 mm PVC-U Entrance Door",
+          "description": "Sistem premium 88 mm, me hapje nga brenda dhe 6 dhoma.",
+          "facts": [
+            "PVC-U 88 mm",
+            "Premium",
+            "Hapje nga brenda",
+            "6 dhoma"
+          ],
+          "image": "assets/catalog-door-88.webp"
+        },
+        {
+          "id": "entrance-door-76",
+          "name": "76 mm PVC-U Entrance Door",
+          "description": "Sistem 76 mm me hapje nga brenda dhe performancë të fortë termike.",
+          "facts": [
+            "PVC-U 76 mm",
+            "Hapje nga brenda",
+            "Performancë e fortë termike"
+          ],
+          "image": "assets/catalog-door-76.webp"
+        }
+      ]
+    },
+    "sliding-systems": {
+      "label": "Sisteme Rrëshqitëse",
+      "icon": "layers",
+      "title": "Sisteme rrëshqitëse",
+      "intro": "Zgjidhje rrëshqitëse për hapje që sjellin më shumë dritë, qarkullim dhe fleksibilitet në hapësirë.",
+      "products": [
+        {
+          "id": "premidoor-88",
+          "name": "PremiDoor 88 Lift/Sliding Door",
+          "description": "Sistem lift/rrëshqitje PremiDoor 88.",
+          "facts": [
+            "PremiDoor 88",
+            "Lift/rrëshqitje"
+          ],
+          "image": "assets/catalog-sliding-lift.webp"
+        },
+        {
+          "id": "premidoor-76",
+          "name": "PremiDoor 76 Lift/Sliding Door",
+          "description": "Sistem lift/rrëshqitje PremiDoor 76, me lartësi deri në 2.60 m.",
+          "facts": [
+            "PremiDoor 76",
+            "Lift/rrëshqitje",
+            "Lartësi deri në 2.60 m"
+          ],
+          "image": "assets/catalog-sliding-panel.webp"
+        },
+        {
+          "id": "premislide-76",
+          "name": "PremiSlide 76 Sliding System",
+          "description": "Sistem rrëshqitës PremiSlide 76.",
+          "facts": [
+            "PremiSlide 76",
+            "Sistem rrëshqitës"
+          ],
+          "image": "assets/catalog-sliding-premislide.webp"
+        },
+        {
+          "id": "premiline",
+          "name": "PremiLine Sliding Door/Window",
+          "description": "Dyer ose dritare rrëshqitëse në dizajne me 2, 3 ose 4 pjesë.",
+          "facts": [
+            "PremiLine",
+            "Dyer/dritare rrëshqitëse",
+            "Dizajne me 2, 3 ose 4 pjesë"
+          ],
+          "image": "assets/catalog-sliding-panel.webp"
+        }
+      ]
+    },
+    "roller-shutters": {
+      "label": "Grila Rulo të Jashtme",
+      "icon": "shield",
+      "title": "Grila rulo të jashtme",
+      "intro": "Sisteme ruloje të jashtme për zgjidhje të integruara në projektin e dritares.",
+      "products": [
+        {
+          "id": "rolaplus",
+          "name": "RolaPlus Roller Shutter Box",
+          "description": "Kuti ruloje RolaPlus.",
+          "facts": [
+            "RolaPlus",
+            "Kuti ruloje"
+          ],
+          "image": "assets/catalog-roller-box.webp"
+        },
+        {
+          "id": "varinova",
+          "name": "VariNova Add-on Box",
+          "description": "Kuti shtesë VariNova.",
+          "facts": [
+            "VariNova",
+            "Kuti shtesë"
+          ],
+          "image": "assets/catalog-roller-varinova.webp"
+        },
+        {
+          "id": "grado",
+          "name": "Grado – Boarded Shutter System",
+          "description": "Sistem grileje me dërrasa Grado.",
+          "facts": [
+            "Grado",
+            "Sistem boarded shutter"
+          ],
+          "image": "assets/catalog-roller-boarded.webp"
+        },
+        {
+          "id": "naxos",
+          "name": "Naxos – French Shutter System",
+          "description": "Sistem grileje franceze Naxos.",
+          "facts": [
+            "Naxos",
+            "Sistem grileje franceze"
+          ],
+          "image": "assets/catalog-roller-french.webp"
+        }
+      ]
+    }
+  },
+  "projects": [
+    {
+      "name": "Projekt 01",
+      "location": "Rothrist, Zvicër",
+      "alt": "Instalim i dyerve dhe dritareve MS, projekt 01"
+    },
+    {
+      "name": "Projekt 02",
+      "location": "Rezidencial",
+      "alt": "Instalim i dyerve dhe dritareve MS, projekt 02"
+    },
+    {
+      "name": "Projekt 03",
+      "location": "Instalim në terren",
+      "alt": "Instalim i dyerve dhe dritareve MS, projekt 03"
+    },
+    {
+      "name": "Projekt 04",
+      "location": "Rothrist, Zvicër",
+      "alt": "Instalim i dyerve dhe dritareve MS, projekt 04"
+    },
+    {
+      "name": "Projekt 05",
+      "location": "Dritë natyrore",
+      "alt": "Instalim i dyerve dhe dritareve MS, projekt 05"
+    },
+    {
+      "name": "Projekt 06",
+      "location": "Sistem panoramik",
+      "alt": "Instalim i dyerve dhe dritareve MS, projekt 06"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Profine",
+      "logo": "assets/company1.png"
+    },
+    {
+      "name": "Würth",
+      "logo": "assets/company3.png"
+    },
+    {
+      "name": "KBE",
+      "logo": "assets/company4.png"
+    }
+  ],
+  "developments": [
+    {
+      "value": 70,
+      "label": "Projekte të përfunduara",
+      "description": "Instalime të realizuara në Kosovë dhe jashtë saj."
+    },
+    {
+      "value": 25,
+      "label": "Vende të eksportit",
+      "description": "Një rrjet që e çon standardin MS përtej kufijve."
+    },
+    {
+      "value": 1,
+      "label": "Fabrikë e re",
+      "description": "Kapacitet i ndërtuar për prodhim dhe zhvillim të mëtejshëm."
+    }
+  ],
+  "contact": {
+    "phone": "+377 44 877 682",
+    "whatsapp": "+377 44 877 682",
+    "email": "halitisebastian1@gmail.com",
+    "address": "Skifteraj, 61000, Kosovë",
+    "responseTime": "Zakonisht brenda 1 dite pune."
+  },
+  "navigation": [
+    {
+      "label": "Kryefaqja",
+      "href": "index.html#home"
+    },
+    {
+      "label": "Shërbimet",
+      "href": "index.html#services"
+    },
+    {
+      "label": "Koleksionet",
+      "href": "index.html#collections"
+    },
+    {
+      "label": "Katalogu",
+      "href": "catalog.html"
+    },
+    {
+      "label": "Projektet",
+      "href": "index.html#projects"
+    },
+    {
+      "label": "Zhvillimet",
+      "href": "index.html#developments"
+    },
+    {
+      "label": "Partnerët",
+      "href": "index.html#partners"
+    },
+    {
+      "label": "Kontakti",
+      "href": "index.html#contact"
+    }
+  ],
+  "pageText": {
+    "systems": "Forma të qarta, materiale të sakta dhe dritë e kontrolluar për hapësira që kërkojnë më shumë se funksion.",
+    "collections": "Gjashtë modele të kuruara për hyrje me karakter, saktësi dhe material që qëndron.",
+    "projects": "Nga rezidencat private te hapësirat me përdorim të përditshëm — çdo instalim është një pjesë e historisë.",
+    "contact": "Na tregoni çfarë po ndërtoni, rinovoni ose imagjinoni. Ekipi ynë do t’ju udhëheqë drejt sistemit të duhur.",
+    "catalog": "Eksploroni sistemet e katalogut dhe gjeni pikën e nisjes për projektin tuaj."
+  }
+}

@@ -8,7 +8,7 @@
 [functions]
   node_bundler = "esbuild"
 
-# Configure groq_api_key in the hosting provider's environment variables.
-# GROQ_API_KEY and the legacy ms_groq_api_key are also accepted as fallbacks.
-# The key is read only by netlify/functions/chat.js and is never exposed to
-# the frontend. Vercel uses the compatible /api/chat adapter.
+# Configure groq_api_key in the hosting provider's server environment.
+# GROQ_API_KEY is accepted as a fallback. The key is read only by the server
+# handler and is never exposed to the frontend. Vercel uses /api/chat; Netlify
+# keeps the compatible function adapter.

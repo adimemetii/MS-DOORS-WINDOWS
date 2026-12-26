@@ -331,22 +331,6 @@ button { cursor: pointer; }
 
 .floating-link { position: fixed; z-index: 700; right: 22px; bottom: 22px; display: grid; width: 54px; height: 54px; place-items: center; border-radius: 50%; background: #CFC6B1; color: var(--white); box-shadow: var(--shadow-md); transition: transform .4s var(--ease); }
 .floating-link:hover { transform: translateY(-5px) scale(1.05); }
-.assistant { position: fixed; z-index: 800; right: 22px; bottom: 88px; }
-.assistant-toggle { display: grid; width: 58px; height: 58px; place-items: center; border: 0; border-radius: 50%; background: var(--navy); color: var(--gold); box-shadow: var(--shadow-md); transition: transform .4s var(--ease), background-color .4s ease; }
-.assistant-toggle:hover { transform: translateY(-4px); background: var(--navy-deep); }
-.assistant-panel { position: absolute; right: 0; bottom: 70px; display: grid; width: min(380px, calc(100vw - 24px)); max-height: min(78dvh, 760px); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transform: translateY(12px) scale(.97); transform-origin: bottom right; transition: opacity .4s ease, transform .5s var(--ease); }
-.assistant.is-open .assistant-panel { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
-.assistant-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: var(--navy); color: var(--white); }
-.assistant-head strong { font-size: .82rem; }
-.assistant-close { border: 0; background: transparent; color: var(--white); }
-.assistant-body { padding: 20px; }
-.assistant-response { min-height: 72px; margin: 0 0 16px; color: var(--muted); font-size: .88rem; line-height: 1.7; white-space: pre-line; }
-.assistant-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.assistant-prompts button { padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent; color: var(--navy); font-size: .72rem; }
-.assistant-prompts button:hover { border-color: var(--gold); color: var(--gold); }
-.assistant-form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-.assistant-form input { min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.assistant-form button { display: grid; width: 46px; height: 46px; place-items: center; border: 0; border-radius: var(--radius-sm); background: var(--gold); color: var(--navy-deep); }
 
 .lightbox { position: fixed; z-index: 1200; inset: 0; display: grid; place-items: center; padding: 28px; background: rgba(17,17,17,.92); opacity: 0; pointer-events: none; transition: opacity .4s ease; }
 .lightbox.is-open { opacity: 1; pointer-events: auto; }
@@ -523,8 +507,6 @@ button { cursor: pointer; }
   .footer-social { margin-bottom: 24px; }
   .footer-bottom > * + * { display: block; margin-top: 8px; }
   .floating-link { right: 16px; bottom: 16px; }
-  .assistant { right: 16px; bottom: 80px; }
-  .assistant-panel { bottom: 58px; }
   .page-hero { min-height: 420px; padding-top: 150px; }
   .mobile-menu a { font-size: clamp(2.5rem, 13vw, 4rem); }
 }
@@ -614,11 +596,8 @@ body { background: var(--cream-pale); color: var(--black); }
 .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--medium-gray); box-shadow: 0 0 0 4px rgba(183, 176, 158, .18); }
 .contact-copy h3, .contact-detail strong, .category-header h2, .shared-features h3, .product-card__body h3, .product-detail__copy h1, .detail-block h2, .not-found h1 { color: var(--black); }
 
-.floating-link, .assistant-toggle { background: var(--dark-gray); color: var(--white-solid); }
-.floating-link:hover, .assistant-toggle:hover { background: var(--black); }
-.assistant-head { background: var(--black); }
-.assistant-prompts button:hover { border-color: var(--medium-gray); color: var(--dark-gray); }
-.assistant-form button { background: var(--medium-gray); color: var(--black); }
+.floating-link { background: var(--dark-gray); color: var(--white-solid); }
+.floating-link:hover { background: var(--black); }
 .lightbox { background: rgba(17, 17, 17, .94); }
 .lightbox-image { background: var(--light-gray); }
 .lightbox-actions button:hover { background: var(--medium-gray); color: var(--black); }
